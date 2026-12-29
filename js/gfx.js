@@ -134,35 +134,6 @@ const DPGfx = (() => {
     }
   }
 
-  let ra = null, rb = null, rm = null;
-  const radial = (g, x, y, k, rx, ry, rw, rh) => {
-    if (k <= .02) return;
-    const c = g.canvas;
-    if (rx === undefined) { rx = 0; ry = 0; rw = c.width; rh = c.height; }
-    const q = Math.max(1, Math.max(rw, rh) / 420), w = Math.max(2, Math.round(rw / q)), h = Math.max(2, Math.round(rh / q));
-    if (!ra || ra.width !== w || ra.height !== h) {
-      ra = mk(w, h); rb = mk(w, h); rm = mk(w, h);
-    }
-    const a = ra.getContext('2d'), b = rb.getContext('2d'), cx = (x - rx) / q, cy = (y - ry) / q;
-    a.globalCompositeOperation = 'copy';
-    a.drawImage(c, rx, ry, rw, rh, 0, 0, w, h);
-    b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1;
-    b.drawImage(ra, 0, 0);
-    for (let i = 1; i < 8; i++) {
-      const s = 1 + k * .028 * i;
-      b.globalAlpha = 1 / (i + 1);
-      b.drawImage(ra, cx - cx * s, cy - cy * s, w * s, h * s);
-    }
-    b.globalAlpha = 1; b.globalCompositeOperation = 'destination-in';
-    const R = Math.hypot(w, h) * .5, gr = b.createRadialGradient(cx, cy, R * .16, cx, cy, R * .7);
-    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
-    b.fillStyle = gr; b.fillRect(0, 0, w, h);
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(1, k * 1.4);
-    g.drawImage(rb, rx, ry, rw, rh);
-    g.restore();
-  };
-
   class Flow {
     constructor(w, h, field, cols) {
       this.w = w; this.h = h; this.c = mk(w, h); this.g = this.c.getContext('2d'); this.im = this.g.createImageData(w, h);
@@ -230,6 +201,6 @@ const DPGfx = (() => {
   return {
     get on() { return want && DPQuality.mode !== 'low'; },
     row: { tab: 'screen', type: 'toggle', label: '특수 효과', hint: '빛 번짐, 궤적, 구름, 물결. 끄면 배터리를 아낍니다', get: () => want, set: v => { want = !!v; try { localStorage.setItem(KEY, want ? '1' : '0'); } catch (e) {} } },
-    sky, cloud, flare, spot, Ribbon, radial, Flow, relief, contact, edge, fbm, hash
+    sky, cloud, flare, spot, Ribbon, Flow, relief, contact, edge, fbm, hash
   };
 })();

@@ -120,7 +120,7 @@ if(scene==='menu'||!th)return;
 g.setTransform(dpr*sc,0,0,dpr*sc,Math.round(ox*dpr),Math.round(oy*dpr));
 g.imageSmoothingEnabled=true;
 drawHud(g,t);
-const sh=settings.shake&&shk>0.3?shk:0;
+const sh=settings.shake&&shk>0.3?shk*.4:0;
 g.translate(bx+(sndRand()-0.5)*sh,by+(sndRand()-0.5)*sh);
 g.fillStyle='rgba(0,0,0,.45)';g.fillRect(-5,-3,BW+10,BH+8);
 g.fillStyle='rgba(255,255,255,.35)';g.fillRect(-3,-1,BW+6,BH+4);
