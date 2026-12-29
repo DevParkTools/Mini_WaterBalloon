@@ -5,7 +5,7 @@ const DX=[0,0,-1,1],DY=[-1,1,0,0];
 const SPAWNS=[[0,0],[14,12],[14,0],[0,12],[7,0],[7,12],[0,6],[14,6]];
 const $=id=>document.getElementById(id);
 const stage=$('stage'),canvas=$('cv'),ctx=canvas.getContext('2d',{alpha:false});
-const settings={bgm:0.6,sfx:0.8,orient:'auto',touch:'auto',vibrate:1,diff:1,grid:1,team:0,kind:0,cnt:4,lmap:-1,lch:0,lcol:0,rtime:0,ritem:0,seen:0,gold:0,own:[],eqH:'',eqB:'',eqF:''};
+const settings={bgm:0.6,sfx:0.8,touch:'auto',vibrate:1,diff:1,grid:1,team:0,kind:0,cnt:4,lmap:-1,lch:0,lcol:0,rtime:0,ritem:0,seen:0,gold:0,own:[],eqH:'',eqB:'',eqF:''};
 try{const s=localStorage.getItem('splashArcade1');if(s)Object.assign(settings,JSON.parse(s));}catch(e){}
 if(!Array.isArray(settings.own))settings.own=[];
 if(typeof settings.gold!=='number'||!(settings.gold>=0))settings.gold=0;

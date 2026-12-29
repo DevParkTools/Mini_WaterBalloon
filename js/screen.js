@@ -1,17 +1,11 @@
 'use strict';
-let cwL=CW,chL=CH,hudH=HUDH,bx=0,by=HUDH,panW=0,PANW=150,LW=800,LH=450,rotated=false,dpr=1,sc=1,ox=0,oy=0,U=18,PV=0,landscape=true,boardBottom=0;
+let cwL=CW,chL=CH,hudH=HUDH,bx=0,by=HUDH,panW=0,PANW=150,LW=800,LH=450,dpr=1,sc=1,ox=0,oy=0,U=18,PV=0,landscape=true,boardBottom=0;
 const isTouch=(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);
 
 function layout(){
 const W=window.innerWidth,H=window.innerHeight;
-let rot=false;
-if(settings.orient==='landscape'&&H>W)rot=true;
-if(settings.orient==='portrait'&&W>H)rot=true;
-rotated=rot;
-LW=rot?H:W;LH=rot?W:H;
+LW=W;LH=H;
 stage.style.width=LW+'px';stage.style.height=LH+'px';
-stage.style.transformOrigin='0 0';
-stage.style.transform=rot?'translate('+W+'px,0) rotate(90deg)':'none';
 U=Math.min(LW,LH)/22;
 PV=Math.round(LH*0.04);
 stage.style.setProperty('--pv',PV+'px');

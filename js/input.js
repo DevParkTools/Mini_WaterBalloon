@@ -9,7 +9,6 @@ joyBase.style.top=(zt+zh-Math.min(zh*0.5,U*6))+'px';
 joyBase.style.opacity=0.55;
 joyKnob.style.transform='translate(0,0)';
 }
-function toLocal(cx,cy){return rotated?[cy,window.innerWidth-cx]:[cx,cy];}
 function joyUpdate(vx,vy){
 const R=U*3.2;
 let r=Math.sqrt(vx*vx+vy*vy);
@@ -34,14 +33,14 @@ joyZone.addEventListener('pointerdown',e=>{
 if(joy.id>=0)return;
 joy.id=e.pointerId;
 try{joyZone.setPointerCapture(e.pointerId);}catch(er){}
-const l=toLocal(e.clientX,e.clientY);
+const l=[e.clientX,e.clientY];
 joy.ox=l[0];joy.oy=l[1];joy.dir=-1;joy.dir2=-1;
 joyBase.style.left=joy.ox+'px';joyBase.style.top=joy.oy+'px';joyBase.style.opacity=0.95;
 e.preventDefault();
 });
 joyZone.addEventListener('pointermove',e=>{
 if(e.pointerId!==joy.id)return;
-const l=toLocal(e.clientX,e.clientY);
+const l=[e.clientX,e.clientY];
 joyUpdate(l[0]-joy.ox,l[1]-joy.oy);
 e.preventDefault();
 });

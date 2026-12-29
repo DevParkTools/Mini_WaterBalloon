@@ -94,3 +94,5 @@ onEnd(){vsRun=false;Lock.stop();},
 onExit(){VS=null;vsTheir=null;Lock.stop();quitToMenu();}
 });
 $('btnVs').addEventListener('click',()=>mp.open());
+if(!DPRotate.can)$('rowRot').style.display='none';
+DPRotate.button({css:'right:12px;bottom:12px',when:()=>!mp.busy&&$('sTitle').classList.contains('on')});

@@ -13,7 +13,6 @@ const key=t.parentNode.getAttribute('data-key');
 const v=t.getAttribute('data-v');
 settings[key]=(key==='diff'||key==='rtime'||key==='ritem'||key==='vibrate'||key==='grid'||key==='team'||key==='cnt')?+v:v;
 saveSettings();syncSettingsUI();
-if(key==='orient')layout();
 return;
 }
 if(t.hasAttribute('data-room')){
@@ -64,11 +63,12 @@ saveSettings();updateGoldUI();window.alert('불러왔어요! 골드 '+settings.g
 }catch(er){window.alert('올바르지 않은 코드예요');}
 }else if(c)window.alert('올바르지 않은 코드예요');
 }
+else if(act==='rot'){Snd.click();DPRotate.toggle();}
 else if(act==='full'){
 try{
 if(!document.fullscreenElement){
 const p=document.documentElement.requestFullscreen?document.documentElement.requestFullscreen():null;
-if(p&&p.then)p.then(()=>{if(screen.orientation&&screen.orientation.lock){if(settings.orient==='landscape')screen.orientation.lock('landscape').catch(()=>{});else if(settings.orient==='portrait')screen.orientation.lock('portrait').catch(()=>{});}}).catch(()=>{});
+if(p&&p.catch)p.catch(()=>{});
 }else if(document.exitFullscreen)document.exitFullscreen();
 }catch(er){}
 }

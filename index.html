@@ -13,9 +13,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d7be0'/%3E%3Cpath d='M16 5c4 6 8 9 8 13a8 8 0 0 1-16 0c0-4 4-7 8-13z' fill='%237fe0ff' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <title>커플 천국 물폭탄</title>
+<script src="js/rotate.js?v=4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div id="stage">
@@ -114,7 +115,7 @@
 <div class="panel">
 <label>배경음악<input type="range" id="rBgm" min="0" max="100"></label>
 <label>효과음<input type="range" id="rSfx" min="0" max="100"></label>
-<label>화면 방향<span class="seg" data-key="orient"><button data-v="auto">자동</button><button data-v="landscape">가로</button><button data-v="portrait">세로</button></span></label>
+<label id="rowRot">화면 회전<button class="btn sub" style="min-width:0" data-act="rot">전환</button></label>
 <label>터치 조작<span class="seg" data-key="touch"><button data-v="auto">자동</button><button data-v="on">켜기</button><button data-v="off">끄기</button></span></label>
 <label>격자선<span class="seg" data-key="grid"><button data-v="1">켜기</button><button data-v="0">끄기</button></span></label>
 <label>진동<span class="seg" data-key="vibrate"><button data-v="1">켜기</button><button data-v="0">끄기</button></span></label>
@@ -159,40 +160,40 @@
 </div>
 </div>
 
-<script src="js/boot.js?v=3"></script>
-<script src="js/multi.js?v=3"></script>
-<script src="js/asset-data.js?v=3"></script>
-<script src="js/config.js?v=3"></script>
-<script src="js/characters-maps.js?v=3"></script>
-<script src="js/map-layout.js?v=3"></script>
-<script src="js/audio.js?v=3"></script>
-<script src="js/screen.js?v=3"></script>
-<script src="js/input.js?v=3"></script>
-<script src="js/state.js?v=3"></script>
-<script src="js/particles.js?v=3"></script>
-<script src="js/players.js?v=3"></script>
-<script src="js/effects.js?v=3"></script>
-<script src="js/monsters.js?v=3"></script>
-<script src="js/game-start.js?v=3"></script>
-<script src="js/board.js?v=3"></script>
-<script src="js/actions.js?v=3"></script>
-<script src="js/bot.js?v=3"></script>
-<script src="js/player-update.js?v=3"></script>
-<script src="js/coins-airdrop.js?v=3"></script>
-<script src="js/update.js?v=3"></script>
-<script src="js/results.js?v=3"></script>
-<script src="js/art.js?v=3"></script>
-<script src="js/sprites.js?v=3"></script>
-<script src="js/draw-player.js?v=3"></script>
-<script src="js/draw-board.js?v=3"></script>
-<script src="js/draw-hud.js?v=3"></script>
-<script src="js/title.js?v=3"></script>
-<script src="js/screens.js?v=3"></script>
-<script src="js/room.js?v=3"></script>
-<script src="js/menus.js?v=3"></script>
-<script src="js/shop.js?v=3"></script>
-<script src="js/lockstep.js?v=3"></script>
-<script src="js/versus.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/boot.js?v=4"></script>
+<script src="js/multi.js?v=4"></script>
+<script src="js/asset-data.js?v=4"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/characters-maps.js?v=4"></script>
+<script src="js/map-layout.js?v=4"></script>
+<script src="js/audio.js?v=4"></script>
+<script src="js/screen.js?v=4"></script>
+<script src="js/input.js?v=4"></script>
+<script src="js/state.js?v=4"></script>
+<script src="js/particles.js?v=4"></script>
+<script src="js/players.js?v=4"></script>
+<script src="js/effects.js?v=4"></script>
+<script src="js/monsters.js?v=4"></script>
+<script src="js/game-start.js?v=4"></script>
+<script src="js/board.js?v=4"></script>
+<script src="js/actions.js?v=4"></script>
+<script src="js/bot.js?v=4"></script>
+<script src="js/player-update.js?v=4"></script>
+<script src="js/coins-airdrop.js?v=4"></script>
+<script src="js/update.js?v=4"></script>
+<script src="js/results.js?v=4"></script>
+<script src="js/art.js?v=4"></script>
+<script src="js/sprites.js?v=4"></script>
+<script src="js/draw-player.js?v=4"></script>
+<script src="js/draw-board.js?v=4"></script>
+<script src="js/draw-hud.js?v=4"></script>
+<script src="js/title.js?v=4"></script>
+<script src="js/screens.js?v=4"></script>
+<script src="js/room.js?v=4"></script>
+<script src="js/menus.js?v=4"></script>
+<script src="js/shop.js?v=4"></script>
+<script src="js/lockstep.js?v=4"></script>
+<script src="js/versus.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
