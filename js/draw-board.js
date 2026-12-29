@@ -36,8 +36,8 @@ const yy=y+(dir>0?j:3-j);
 R(g,'#e8f8ff',x+j,yy,2,1);R(g,'#e8f8ff',x+7-j,yy,2,1);
 }
 }
-function renderBoard(t){
-const g=bg,sp=themeSpr[mapIdx];
+function renderBoard(g,t){
+const sp=themeSpr[mapIdx];
 g.globalAlpha=1;
 g.drawImage(floorCache[mapIdx]||(floorCache[mapIdx]=buildFloor(mapIdx)),0,0,BUFW,BUFH);
 if(settings.grid)g.drawImage(gridCache[mapIdx]||(gridCache[mapIdx]=buildGrid(mapIdx)),0,0,BUFW,BUFH);

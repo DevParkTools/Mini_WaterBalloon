@@ -1,7 +1,5 @@
 'use strict';
 function syncSettingsUI(){
-$('rBgm').value=Math.round(settings.bgm*100);
-$('rSfx').value=Math.round(settings.sfx*100);
 const segs=document.querySelectorAll('.seg');
 for(let i=0;i<segs.length;i++){
 const key=segs[i].getAttribute('data-key');

@@ -4,13 +4,13 @@ const tx=(i%COLS)*20,ty=((i/COLS)|0)*20,m=fireMask[i];
 const f=Math.floor(gt*14+i)%2;
 g.globalAlpha=Math.min(1,fire[i]/0.2);
 const id=settings.eqF&&human&&fireOwner[i]===human.id&&FIREPAL[settings.eqF]?settings.eqF:'';
-draw(g,fireSet(id)[m][f],tx,ty);
+g.drawImage(fireSet(id)[m][f],tx-0.1,ty-0.1,20.2,20.2);
 g.globalAlpha=1;
 }
 function drawPlayerPx(g,p,t){
 if(p.inv>0&&Math.floor(t*14)%2===0)return;
-const px=Math.round(p.x/2);
-let py=Math.round(p.y/2);
+const px=p.x/2;
+let py=p.y/2;
 if(p.state===1)py-=1+(Math.floor(t*3+p.id)%2);
 const fr=(p.moving&&p.state===0)?1+(Math.floor(p.anim*9)%2):0;
 let lift=0;
@@ -23,7 +23,7 @@ const e=1-p.hoverT;
 const hv=e<0.15?14*e/0.15:(e<0.7?14+Math.sin(e*16)*1.4:14*(1-(e-0.7)/0.3));
 const sw=Math.max(5,12-Math.round(hv/3));
 R(g,'rgba(0,0,0,0.25)',px-(sw>>1),py+2,sw,3);
-lift+=Math.round(hv);
+lift+=hv;
 }
 draw(g,charSpr[p.sk][p.dir][fr],px-12,py-16-lift);
 if(p.human&&settings.eqH)drawHat(g,settings.eqH,px,py-16-lift+charTop(p.ch)+2);

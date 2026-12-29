@@ -4,7 +4,7 @@ const joyBase=$('joyBase'),joyKnob=$('joyKnob'),joyZone=$('joyZone');
 function joyIdle(){
 const zr=joyZone;
 const zl=parseFloat(zr.style.left)||0,zt=parseFloat(zr.style.top)||0,zw=parseFloat(zr.style.width)||0,zh=parseFloat(zr.style.height)||0;
-joyBase.style.left=(zl+Math.min(zw*0.5,U*6))+'px';
+joyBase.style.left=(settings.left?zl+zw-Math.min(zw*0.5,U*6):zl+Math.min(zw*0.5,U*6))+'px';
 joyBase.style.top=(zt+zh-Math.min(zh*0.5,U*6))+'px';
 joyBase.style.opacity=0.55;
 joyKnob.style.transform='translate(0,0)';
@@ -52,7 +52,7 @@ joyZone.addEventListener('pointerup',joyEnd);
 joyZone.addEventListener('pointercancel',joyEnd);
 
 let actQ=false;
-$('btnBomb').addEventListener('pointerdown',e=>{actQ=true;e.preventDefault();});
+$('btnBomb').addEventListener('pointerdown',e=>{actQ=true;vib(6);e.preventDefault();});
 $('btnNeedle').addEventListener('pointerdown',e=>{if(human&&human.state===1)actQ=true;e.preventDefault();});
 
 const keyStack=[];

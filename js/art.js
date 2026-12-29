@@ -14,7 +14,4 @@ const mountSpr=[],gridCache=[],charSpr=[],bubSpr=[],balSpr=[],itemSpr=[],themeSp
 const planeSpr=[],coinSpr=[[],[]],hatSpr={},waterSpr=[];
 let shieldSpr=null,airSpr=null,rockSpr=null,sandSprC=null,barrelSprC=null;
 const BUFW=BW/2,BUFH=BH/2;
-const bufCv=mkCv(BUFW*K,BUFH*K),bg=bufCv.getContext('2d');
 const darkCv=mkCv(BUFW,BUFH),darkG=darkCv.getContext('2d');
-bg.setTransform(K,0,0,K,0,0);
-bg.imageSmoothingEnabled=true;

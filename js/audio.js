@@ -50,7 +50,7 @@ for(let i=0;i<d.length;i++)d[i]=sndRand()*2-1;
 applyVol();
 }catch(e){ac=null;}
 }
-function applyVol(){if(!ac)return;bgmG.gain.value=settings.bgm*0.55;sfxG.gain.value=settings.sfx;}
+function applyVol(){if(!ac)return;bgmG.gain.value=settings.mute?0:settings.bgm*0.55;sfxG.gain.value=settings.mute?0:settings.sfx;}
 function resume(){if(ac&&ac.state==='suspended')ac.resume();}
 function tone(type,f0,f1,t0,dur,vol,dest){
 const o=ac.createOscillator(),g=ac.createGain();

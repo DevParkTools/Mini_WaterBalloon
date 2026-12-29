@@ -12,9 +12,9 @@ return s;
 }
 function makeAi(){return{t:Math.random()*0.3,goal:-1,bombCd:1+Math.random()};}
 const DIFF=[
-{think:0.5,itemP:0.4,itemR:4,aggr:0.1,margin:-0.1,reckless:0.3,dumb:0.25},
-{think:0.34,itemP:0.6,itemR:6,aggr:0.3,margin:0,reckless:0.18,dumb:0.12},
-{think:0.2,itemP:0.85,itemR:9,aggr:0.55,margin:0.1,reckless:0.06,dumb:0.04}];
+{think:0.6,itemP:0.4,itemR:4,aggr:0.1,margin:-0.1,reckless:0.3,dumb:0.35},
+{think:0.42,itemP:0.6,itemR:6,aggr:0.3,margin:0,reckless:0.18,dumb:0.2},
+{think:0.26,itemP:0.85,itemR:9,aggr:0.55,margin:0.1,reckless:0.06,dumb:0.08}];
 
 let teamMode=false;
 const FXN=40,FX=[];

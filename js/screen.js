@@ -12,7 +12,7 @@ stage.style.setProperty('--pv',PV+'px');
 stage.style.setProperty('--u',U+'px');
 landscape=LW>=LH;
 stage.classList.toggle('pt',!landscape||LW/LH<1.3);
-dpr=Math.min(window.devicePixelRatio||1,2.5);
+dpr=DPQuality.ratio;
 canvas.width=Math.round(LW*dpr);canvas.height=Math.round(LH*dpr);
 canvas.style.width=LW+'px';canvas.style.height=LH+'px';
 if(landscape){panW=PANW;hudH=0;bx=2;by=2;cwL=BW+panW+bx*2+6;chL=BH+by*2;sc=Math.min(LW/cwL,(LH-2*PV)/chL);}else{panW=0;hudH=HUDH;bx=0;by=HUDH;cwL=CW;chL=CH;sc=Math.min(LW/CW,(LH-PV*2-U*3.4-Math.max(U*10.5,LH*0.28))/CH);}
@@ -34,6 +34,11 @@ const ns=Math.min(U*3.8,bs*0.5);ndl.style.width=ndl.style.height=ns+'px';
 ndl.style.right=(U*1.6+bs+U*0.8)+'px';ndl.style.bottom=(by0+PV)+'px';
 $('btnPause').style.top=Math.max(U*0.4+PV,(oy-U*2.8)/2)+'px';ndl.style.left='auto';ndl.style.top='auto';
 }
+const left=settings.left>0;
+zone.style.left=left?(LW-parseFloat(zone.style.width))+'px':'0px';
+if(left)for(const b of [bomb,ndl]){b.style.left=b.style.right;b.style.right='auto';}
+$('btnPause').classList.toggle('lt',left&&landscape);
+stage.style.setProperty('--bsz',settings.bsz);stage.style.setProperty('--bop',settings.bop);
 joyIdle();
 fitScreens();
 }

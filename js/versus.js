@@ -1,10 +1,4 @@
-let vsQuitAt=0;
-function vsQuit(){
- const n=Date.now();
- if(n-vsQuitAt<2500){mp.leave();return;}
- vsQuitAt=n;
- mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
+function vsQuit(){DPSettings.open('game');}
 
 let VS=null,vsMe=0,vsRun=false,vsTheir=null,vsAcc=0;
 const vsIn=[7,7];
@@ -94,5 +88,4 @@ onEnd(){vsRun=false;Lock.stop();},
 onExit(){VS=null;vsTheir=null;Lock.stop();quitToMenu();}
 });
 $('btnVs').addEventListener('click',()=>mp.open());
-if(!DPRotate.can)$('rowRot').style.display='none';
-DPRotate.button({css:'right:12px;bottom:12px',when:()=>!mp.busy&&$('sTitle').classList.contains('on')});
+DPRotate.button({css:'right:12px;bottom:12px',when:()=>!mp.busy&&!DPSettings.isOpen&&$('sTitle').classList.contains('on')});
