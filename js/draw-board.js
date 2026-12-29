@@ -36,6 +36,19 @@ const yy=y+(dir>0?j:3-j);
 R(g,'#e8f8ff',x+j,yy,2,1);R(g,'#e8f8ff',x+7-j,yy,2,1);
 }
 }
+const flowOf={};
+function riverFlow(d){
+return flowOf[d]||(flowOf[d]=new DPGfx.Flow(20,BUFH,(x,y)=>[Math.sin(y/9)*0.25,d*(1.25-Math.abs(x-10)/14)],['#3f8fe0','#7fc8f6','#ffffff']));
+}
+function drawAO(g){
+for(let i=0;i<N;i++){
+if(grid[i]!==0)continue;
+const c=i%COLS,px=c*20,py=((i/COLS)|0)*20;
+if(i>=COLS&&grid[i-COLS]!==0)g.drawImage(DPGfx.edge(0),px,py,20,9);
+if(c<COLS-1&&grid[i+1]!==0)g.drawImage(DPGfx.edge(1),px+15,py,5,20);
+if(c>0&&grid[i-1]!==0)g.drawImage(DPGfx.edge(3),px,py,7,20);
+}
+}
 function renderBoard(g,t){
 const sp=themeSpr[mapIdx];
 g.globalAlpha=1;
@@ -52,12 +65,13 @@ for(let k=0;k<2;k++){const o=(k*10+off)%20;drawChev(g,px+(d>0?o:16-o),py+6,d);}
 }
 if(convY[i]!==0&&grid[i]!==1){
 const d=convY[i];
-R(g,'rgba(70,150,230,.5)',px+2,py,16,20);R(g,'#bfe8ff',px+2,py,1,20);R(g,'#bfe8ff',px+17,py,1,20);
+if(DPGfx.on)g.drawImage(riverFlow(d).draw(t),2,py,16,20,px+2,py,16,20);else R(g,'rgba(70,150,230,.5)',px+2,py,16,20);R(g,'#bfe8ff',px+2,py,1,20);R(g,'#bfe8ff',px+17,py,1,20);
 for(let k=0;k<2;k++){const o=(k*10+off)%20;drawChevV(g,px+6,py+(d>0?o:16-o)+2,d);}
 }
 if(sand[i]&&grid[i]!==1)draw(g,sandSprC,px,py);
 }
 }
+if(DPGfx.on)drawAO(g);
 for(let i=0;i<N;i++)if(fire[i]>0)drawFireCell(g,i);
 for(let r=0;r<ROWS;r++){
 for(let c=0;c<COLS;c++){

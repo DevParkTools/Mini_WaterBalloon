@@ -1,7 +1,7 @@
 'use strict';
 const titleCv=$('titleCv'),tg=titleCv.getContext('2d'),sTitleEl=$('sTitle');
 const bigChars=new Image(),bigTint=[];
-bigChars.src='img/title-chars.webp?v=5';
+bigChars.src='img/title-chars.webp?v=6';
 function drawBig(ci,fr){
 const big=bigChars.complete&&bigChars.naturalWidth>0,col=settings.lcol|0;
 if(!big){draw(tg,charSpr[ci+(ci===selChar?8*col:0)][0][fr],0,0);return;}
